@@ -2,6 +2,7 @@
   const galleries = [
     {
       minHeight: "360px",
+      speed: 0.04,
       marginClass: "mt-6",
       itemClass:
         "shrink-0 overflow-hidden rounded-2xl border border-border bg-white shadow-sm w-64 sm:w-72 aspect-[900/1272]",
@@ -15,6 +16,7 @@
     },
     {
       minHeight: "380px",
+      speed: 0.035,
       marginClass: "mt-8",
       itemClass:
         "shrink-0 overflow-hidden rounded-2xl border border-border bg-white shadow-sm w-56 sm:w-64",
@@ -35,12 +37,13 @@
     if (!placeholder || placeholder.children.length) return;
 
     const viewport = document.createElement("div");
-    viewport.className = `-mx-5 ${gallery.marginClass} overflow-x-auto px-5 pb-3`;
+    viewport.className = `-mx-5 ${gallery.marginClass} overflow-hidden px-5 pb-3 select-none`;
 
     const track = document.createElement("div");
     track.className = "flex items-start gap-4";
+    track.style.willChange = "transform";
 
-    gallery.photos.forEach(([src, alt, width, height]) => {
+    [...gallery.photos, ...gallery.photos].forEach(([src, alt, width, height]) => {
       const item = document.createElement("div");
       item.className = gallery.itemClass;
 
@@ -59,7 +62,85 @@
 
     viewport.appendChild(track);
     placeholder.appendChild(viewport);
+
+    let offset = 0;
+    let previousTime = performance.now();
+    let paused = false;
+
+    viewport.addEventListener("mouseenter", () => {
+      paused = true;
+    });
+    viewport.addEventListener("mouseleave", () => {
+      paused = false;
+      previousTime = performance.now();
+    });
+
+    window.setInterval(() => {
+      const currentTime = performance.now();
+      const elapsed = Math.min(currentTime - previousTime, 50);
+      previousTime = currentTime;
+      const loopWidth = track.scrollWidth / 2;
+
+      if (!paused && loopWidth > 0) {
+        offset = (offset + elapsed * gallery.speed) % loopWidth;
+        track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+      }
+    }, 16);
   });
+
+  const buyers = [
+    ["Mariana S.", "São Paulo, SP"],
+    ["Juliana A.", "Belo Horizonte, MG"],
+    ["Camila R.", "Recife, PE"],
+    ["Patrícia L.", "Porto Alegre, RS"],
+    ["Fernanda L.", "Salvador, BA"],
+    ["Aline C.", "Brasília, DF"],
+    ["Roberta P.", "Manaus, AM"],
+    ["Bianca T.", "Campinas, SP"],
+    ["Larissa F.", "Natal, RN"],
+    ["Vanessa O.", "Vitória, ES"],
+  ];
+
+  const purchaseNotice = document.querySelector("div[aria-live='polite'].fixed");
+  if (purchaseNotice) {
+    const details = purchaseNotice.querySelector(".min-w-0");
+    const name = details?.children[0];
+    const city = details?.children[1];
+    const time = details?.lastElementChild;
+    let buyerIndex = 0;
+
+    const hideNotice = () => {
+      purchaseNotice.classList.remove("translate-y-0", "opacity-100");
+      purchaseNotice.classList.add(
+        "pointer-events-none",
+        "translate-y-3",
+        "opacity-0",
+      );
+    };
+
+    const showNextPurchase = () => {
+      buyerIndex = (buyerIndex + 1) % buyers.length;
+      const [buyerName, buyerCity] = buyers[buyerIndex];
+      if (name) name.textContent = buyerName;
+      if (city) city.textContent = buyerCity;
+      if (time) time.textContent = `há ${(buyerIndex * 3) % 9 + 1} min`;
+
+      purchaseNotice.classList.remove(
+        "pointer-events-none",
+        "translate-y-3",
+        "opacity-0",
+      );
+      purchaseNotice.classList.add("translate-y-0", "opacity-100");
+
+      window.setTimeout(() => {
+        hideNotice();
+        window.setTimeout(showNextPurchase, 4000);
+      }, 5000);
+    };
+
+    hideNotice();
+    window.setTimeout(showNextPurchase, 2500);
+  }
 
   const videoScriptId = "vturb-6a5ec2f8a15976b7f0f7de8e";
   if (!document.getElementById(videoScriptId)) {
