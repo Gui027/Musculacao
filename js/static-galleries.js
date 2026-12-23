@@ -88,60 +88,6 @@
     }, 16);
   });
 
-  const buyers = [
-    ["Mariana S.", "São Paulo, SP"],
-    ["Juliana A.", "Belo Horizonte, MG"],
-    ["Camila R.", "Recife, PE"],
-    ["Patrícia L.", "Porto Alegre, RS"],
-    ["Fernanda L.", "Salvador, BA"],
-    ["Aline C.", "Brasília, DF"],
-    ["Roberta P.", "Manaus, AM"],
-    ["Bianca T.", "Campinas, SP"],
-    ["Larissa F.", "Natal, RN"],
-    ["Vanessa O.", "Vitória, ES"],
-  ];
-
-  const purchaseNotice = document.querySelector("div[aria-live='polite'].fixed");
-  if (purchaseNotice) {
-    const details = purchaseNotice.querySelector(".min-w-0");
-    const name = details?.children[0];
-    const city = details?.children[1];
-    const time = details?.lastElementChild;
-    let buyerIndex = 0;
-
-    const hideNotice = () => {
-      purchaseNotice.classList.remove("translate-y-0", "opacity-100");
-      purchaseNotice.classList.add(
-        "pointer-events-none",
-        "translate-y-3",
-        "opacity-0",
-      );
-    };
-
-    const showNextPurchase = () => {
-      buyerIndex = (buyerIndex + 1) % buyers.length;
-      const [buyerName, buyerCity] = buyers[buyerIndex];
-      if (name) name.textContent = buyerName;
-      if (city) city.textContent = buyerCity;
-      if (time) time.textContent = `há ${(buyerIndex * 3) % 9 + 1} min`;
-
-      purchaseNotice.classList.remove(
-        "pointer-events-none",
-        "translate-y-3",
-        "opacity-0",
-      );
-      purchaseNotice.classList.add("translate-y-0", "opacity-100");
-
-      window.setTimeout(() => {
-        hideNotice();
-        window.setTimeout(showNextPurchase, 4000);
-      }, 5000);
-    };
-
-    hideNotice();
-    window.setTimeout(showNextPurchase, 2500);
-  }
-
   const externalPlayer = document.getElementById(
     "vid-6a5ec2f8a15976b7f0f7de8e",
   );
@@ -190,7 +136,8 @@
     externalPlayer.replaceWith(player);
   }
 
-  const countdown = document.querySelector(".tabular-nums[aria-live='polite']");
+  // A seção agora comunica a campanha sazonal sem uma contagem regressiva artificial.
+  const countdown = document.querySelector("[data-countdown='true']");
   if (countdown) {
     let remainingSeconds = 15 * 60;
     const updateCountdown = () => {
