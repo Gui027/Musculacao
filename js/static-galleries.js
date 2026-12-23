@@ -146,17 +146,48 @@
     "vid-6a5ec2f8a15976b7f0f7de8e",
   );
   if (externalPlayer) {
+    const player = document.createElement("div");
+    player.style.cssText =
+      "position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:18px;background:#020b1d;box-shadow:0 18px 45px rgba(7,30,69,.28)";
+
     const video = document.createElement("video");
     video.src = "images/base-visual-video.mp4";
-    video.poster = "images/base-visual-video-poster.jpg";
+    video.poster = "images/base-visual-video-thumb.jpg";
     video.controls = true;
     video.playsInline = true;
     video.preload = "none";
     video.setAttribute("aria-label", "Veja por dentro da Base Visual da Musculação");
     video.style.cssText =
-      "display:block;width:100%;height:auto;aspect-ratio:332/720;background:#000;border-radius:12px;object-fit:cover";
+      "display:none;width:100%;height:100%;background:#000;object-fit:contain";
 
-    externalPlayer.replaceWith(video);
+    const cover = document.createElement("button");
+    cover.type = "button";
+    cover.setAttribute("aria-label", "Reproduzir vídeo da Base Visual da Musculação");
+    cover.style.cssText =
+      "position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:pointer;background:#071e45;color:#fff;font-family:Inter,Arial,sans-serif;text-align:center";
+    cover.innerHTML = `
+      <img src="images/base-visual-video-thumb.jpg" alt="" width="960" height="1200" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" />
+      <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,14,38,.76) 0%,rgba(3,14,38,.05) 35%,rgba(3,14,38,.08) 58%,rgba(3,14,38,.9) 100%)"></span>
+      <span style="position:absolute;left:20px;right:20px;top:20px;display:block">
+        <span style="display:inline-block;padding:7px 12px;border-radius:999px;background:#28a745;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 6px 18px rgba(0,0,0,.2)">Assista ao vídeo</span>
+        <strong style="display:block;margin-top:12px;font-family:Poppins,Inter,sans-serif;font-size:clamp(20px,6vw,30px);font-weight:900;line-height:1.05;text-shadow:0 3px 12px rgba(0,0,0,.45)">VEJA A BASE VISUAL<br>POR DENTRO</strong>
+      </span>
+      <span style="position:absolute;left:50%;top:52%;display:grid;width:78px;height:78px;place-items:center;transform:translate(-50%,-50%);border:4px solid rgba(255,255,255,.95);border-radius:50%;background:#28a745;box-shadow:0 10px 30px rgba(0,0,0,.38)">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="white" aria-hidden="true" style="margin-left:4px"><path d="M8 5v14l11-7z"></path></svg>
+      </span>
+      <span style="position:absolute;left:20px;right:20px;bottom:22px;display:block;font-size:15px;font-weight:700;line-height:1.3;text-shadow:0 2px 10px rgba(0,0,0,.7)">Aperte o play e veja como funciona</span>
+    `;
+
+    cover.addEventListener("click", () => {
+      cover.remove();
+      video.style.display = "block";
+      video.preload = "metadata";
+      video.load();
+      video.play().catch(() => {});
+    });
+
+    player.append(video, cover);
+    externalPlayer.replaceWith(player);
   }
 
   const countdown = document.querySelector(".tabular-nums[aria-live='polite']");
