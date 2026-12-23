@@ -1,8 +1,4 @@
 (function () {
-  const needsStaticMode =
-    window.location.protocol === "file:" || window.location.pathname !== "/";
-  if (!needsStaticMode) return;
-
   const galleries = [
     {
       minHeight: "360px",
@@ -64,4 +60,38 @@
     viewport.appendChild(track);
     placeholder.appendChild(viewport);
   });
+
+  const videoScriptId = "vturb-6a5ec2f8a15976b7f0f7de8e";
+  if (!document.getElementById(videoScriptId)) {
+    const videoScript = document.createElement("script");
+    videoScript.id = videoScriptId;
+    videoScript.src =
+      "https://scripts.converteai.net/eca781cb-e63f-4845-8905-d806f5d874d0/players/6a5ec2f8a15976b7f0f7de8e/v4/player.js";
+    videoScript.async = true;
+    document.head.appendChild(videoScript);
+  }
+
+  const countdown = document.querySelector(".tabular-nums[aria-live='polite']");
+  if (countdown) {
+    let remainingSeconds = 15 * 60;
+    const updateCountdown = () => {
+      const minutes = Math.floor(remainingSeconds / 60);
+      const seconds = remainingSeconds % 60;
+      countdown.textContent = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+      if (remainingSeconds > 0) remainingSeconds -= 1;
+    };
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
+  }
+
+  const initialPlanButton = document.querySelector("[data-purchase-intent='true']");
+  if (initialPlanButton) {
+    initialPlanButton.addEventListener("click", () => {
+      window.open(
+        "https://checkout.wiven.com.br/checkout/cmvn87l802ycd01pxu0cqha8e?offer=QS7N7BJ",
+        "_blank",
+        "noopener,noreferrer",
+      );
+    });
+  }
 })();
