@@ -142,14 +142,21 @@
     window.setTimeout(showNextPurchase, 2500);
   }
 
-  const videoScriptId = "vturb-6a5ec2f8a15976b7f0f7de8e";
-  if (!document.getElementById(videoScriptId)) {
-    const videoScript = document.createElement("script");
-    videoScript.id = videoScriptId;
-    videoScript.src =
-      "https://scripts.converteai.net/eca781cb-e63f-4845-8905-d806f5d874d0/players/6a5ec2f8a15976b7f0f7de8e/v4/player.js";
-    videoScript.async = true;
-    document.head.appendChild(videoScript);
+  const externalPlayer = document.getElementById(
+    "vid-6a5ec2f8a15976b7f0f7de8e",
+  );
+  if (externalPlayer) {
+    const video = document.createElement("video");
+    video.src = "images/base-visual-video.mp4";
+    video.poster = "images/base-visual-video-poster.jpg";
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "none";
+    video.setAttribute("aria-label", "Veja por dentro da Base Visual da Musculação");
+    video.style.cssText =
+      "display:block;width:100%;height:auto;aspect-ratio:332/720;background:#000;border-radius:12px;object-fit:cover";
+
+    externalPlayer.replaceWith(video);
   }
 
   const countdown = document.querySelector(".tabular-nums[aria-live='polite']");
