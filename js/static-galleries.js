@@ -154,7 +154,7 @@
   if (initialPlanButton) {
     initialPlanButton.addEventListener("click", () => {
       window.open(
-        "https://checkout.wiven.com.br/checkout/cmvn87l802ycd01pxu0cqha8e?offer=QS7N7BJ",
+        "https://pay.cakto.com.br/e4vko4o",
         "_blank",
         "noopener,noreferrer",
       );
